@@ -1,2 +1,35 @@
-# race_condition_fight
-🛒 Flash Sale: Race Condition Resolver
+# 🛒 Flash Sale: Race Condition Resolver
+
+Демонстрация решения классической проблемы High-load систем — состояния гонки (Race Condition) при проведении распродаж. Проект показывает, как избежать продажи товаров "в минус" при огромном наплыве одновременных запросов, используя атомарные операции Redis.
+
+## 🚀 Технологический стек
+* Backend: FastAPI (Python)
+* In-Memory DB: Redis (Upstash)
+* Load Simulation: aiohttp, asyncio
+
+## 🧠 Суть проблемы и решение
+В классических реляционных БД одновременный доступ 1000 пользователей к одной записи (остаток товара) приводит к коллизиям: база не успевает обновляться, и товар продается в минус. 
+Решение: Перенос критической математики в однопоточный Redis и использование атомарной команды DECR. Redis выстраивает запросы в очередь и обрабатывает их за наносекунды, гарантируя 100% точность остатков.
+
+## 🛠 Как запустить локально
+
+1. Клонируйте репозиторий:
+   ```bash
+   git clone [https://github.com/victimuss/race_condition_fight.git](https://github.com/victimuss/race_condition_fight.git)
+   cd race_condition_fight
+   ```
+   
+2. Установите зависимости:
+ ```bash
+  pip install -r requirements.txt
+```
+
+3. Запустите бэкенд:
+  ```bash
+  uvicorn main:app --reload
+```
+
+4. В отдельном терминале запустите стресс-тест (имитация 100 одновременных покупателей):
+  ```bash
+  python buyer_bot.py
+```
